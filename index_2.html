@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haris — Brand Visual Storyteller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F1EA; --ink:#100F0D; --ink-soft:#1B1A17; --gold:#C9A15A; --gold-dim:#8C7345; --stone:#6E675C;
+    --line: rgba(16,15,13,0.12); --line-dark: rgba(245,241,234,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter', sans-serif; background:var(--cream); color:var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  img{display:block; width:100%; height:100%; object-fit:cover;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit;}
+  .eyebrow{font-size:11px; letter-spacing:0.16em; text-transform:uppercase; font-weight:500; color:var(--gold);}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:400; line-height:1.05; letter-spacing:-0.01em;}
+  .btn{display:inline-flex; align-items:center; gap:10px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; font-weight:600; border-bottom:1px solid currentColor; padding-bottom:4px; transition:opacity .25s ease, gap .25s ease; cursor:pointer; background:none; border-top:none; border-left:none; border-right:none; color:inherit;}
+  .btn:hover{gap:16px; opacity:.75;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 40px;}
+
+  header{position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:26px 40px; color:#fff; mix-blend-mode:difference;}
+  .logo{font-family:'Fraunces', serif; font-size:20px; letter-spacing:0.02em; display:flex; align-items:baseline; gap:10px;}
+  .logo span{font-family:'Inter'; font-size:9px; letter-spacing:0.18em; text-transform:uppercase; font-weight:500; opacity:.75;}
+  nav ul{list-style:none; display:flex; gap:34px;}
+  nav a{font-size:11px; letter-spacing:0.14em; text-transform:uppercase; font-weight:500;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .nav-toggle span{width:22px; height:1px; background:#fff;}
+
+  .hero{position:relative; height:100svh; min-height:640px; display:flex; flex-direction:column; justify-content:flex-end; color:#fff; overflow:hidden;}
+  .hero-media{position:absolute; inset:0;}
+  .hero-media img{filter:grayscale(.15) sepia(.18) saturate(1.15) contrast(1.05) brightness(.82);}
+  .hero-media::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,15,13,.35) 0%, rgba(16,15,13,0) 32%, rgba(16,15,13,.75) 100%);}
+  .hero-content{position:relative; z-index:2; padding:0 40px 64px; max-width:1240px; margin:0 auto; width:100%;}
+  .hero-content .eyebrow{color:#E8CE9E; margin-bottom:18px;}
+  .hero h1{font-size:clamp(48px, 9vw, 108px); max-width:820px;}
+  .hero p{margin-top:22px; max-width:420px; font-size:15px; line-height:1.65; color:rgba(255,255,255,.82);}
+  .hero .btn{margin-top:34px; color:#fff;}
+  .hero-coords{position:absolute; right:40px; bottom:64px; z-index:2; writing-mode:vertical-rl; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.6);}
+  .scroll-cue{position:absolute; right:40px; top:110px; z-index:2; color:rgba(255,255,255,.55); writing-mode:vertical-rl; font-size:10px; letter-spacing:.18em; text-transform:uppercase; display:flex; align-items:center; gap:10px;}
+  .scroll-cue::after{content:''; width:1px; height:46px; background:rgba(255,255,255,.4);}
+
+  .section{padding:120px 0;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:56px; flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(32px, 4vw, 46px);}
+  .section-head .lede{color:var(--stone); font-size:14px; margin-top:10px; max-width:340px;}
+  .section-tag{color:var(--gold-dim); margin-bottom:14px; display:block;}
+
+  .work-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; background:var(--line);}
+  .work-card{position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--ink); cursor:pointer; border:none; padding:0; display:block; width:100%;}
+  .work-card img{transition:transform 1.1s cubic-bezier(.16,1,.3,1); filter:grayscale(.1) sepia(.12) saturate(1.1) contrast(1.05) brightness(.88);}
+  .work-card:hover img{transform:scale(1.06);}
+  .work-card::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,15,13,0) 45%, rgba(16,15,13,.82) 100%);}
+  .work-info{position:absolute; left:0; right:0; bottom:0; z-index:2; padding:22px; color:#fff; text-align:left;}
+  .work-info .num{font-size:11px; letter-spacing:.14em; color:var(--gold); display:block; margin-bottom:6px;}
+  .work-info h3{font-family:'Inter'; font-size:15px; font-weight:600; letter-spacing:.01em; text-transform:uppercase;}
+  .work-info p{font-size:12px; margin-top:6px; color:rgba(255,255,255,.7); max-width:220px; line-height:1.5;}
+  .work-info .count{font-size:11px; margin-top:10px; color:var(--gold); text-transform:uppercase; letter-spacing:.08em;}
+
+  .about{background:var(--ink); color:var(--cream);}
+  .about-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:0; align-items:stretch;}
+  .about-photo{aspect-ratio:4/5; overflow:hidden;}
+  .about-photo img{filter:grayscale(.35) sepia(.08) contrast(1.05) brightness(.92);}
+  .about-copy{padding:70px 0 70px 72px; display:flex; flex-direction:column; justify-content:center;}
+  .about-copy .eyebrow{margin-bottom:18px;}
+  .about-copy h2{font-size:clamp(30px,3.6vw,42px); margin-bottom:22px;}
+  .about-copy p{font-size:15px; line-height:1.8; color:rgba(245,241,234,.72); max-width:480px;}
+  .about-copy .btn{margin-top:30px; color:var(--gold);}
+  .skills{list-style:none; margin-top:44px; border-top:1px solid var(--line-dark); max-width:420px;}
+  .skills li{display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line-dark); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:rgba(245,241,234,.8);}
+  .skills li span:last-child{color:var(--gold-dim); font-family:'Fraunces'; font-style:italic; text-transform:none; letter-spacing:0;}
+
+  .services-wrap{display:grid; grid-template-columns:1.15fr 0.85fr;}
+  .services-copy{padding:120px 40px 120px 0; max-width:640px; margin:0 auto; width:100%;}
+  .services-copy .wrap-inner{max-width:600px; margin-left:auto; padding-left:40px;}
+  .service-list{margin-top:56px; border-top:1px solid var(--line);}
+  .service-item{display:grid; grid-template-columns:60px 1fr auto; gap:24px; align-items:start; padding:34px 0; border-bottom:1px solid var(--line);}
+  .service-item .idx{font-family:'Fraunces'; font-style:italic; font-size:22px; color:var(--gold-dim);}
+  .service-item h3{font-family:'Inter'; font-size:16px; font-weight:600; margin-bottom:8px;}
+  .service-item p{font-size:13px; color:var(--stone); line-height:1.6; max-width:360px;}
+  .service-item .btn{font-size:11px; margin-top:4px; white-space:nowrap;}
+  .services-media{position:relative; overflow:hidden;}
+  .services-media img{filter:grayscale(.1) sepia(.14) saturate(1.1) contrast(1.05) brightness(.9);}
+
+  .journal-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
+  .journal-card{cursor:pointer; text-align:left;}
+  .journal-thumb{aspect-ratio:4/3; overflow:hidden; margin-bottom:18px;}
+  .journal-thumb img{filter:grayscale(.15) sepia(.1) contrast(1.05) brightness(.92); transition:transform .8s cubic-bezier(.16,1,.3,1);}
+  .journal-card:hover .journal-thumb img{transform:scale(1.05);}
+  .journal-date{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:8px; display:block;}
+  .journal-card h3{font-size:20px; margin-bottom:8px;}
+  .journal-card p{font-size:13px; color:var(--stone); line-height:1.6;}
+  .journal-empty{color:var(--stone); font-size:14px;}
+
+  .modal{display:none; position:fixed; inset:0; z-index:200; background:rgba(16,15,13,.94); overflow-y:auto; padding:90px 24px 60px;}
+  .modal.open{display:block;}
+  .modal-inner{max-width:1040px; margin:0 auto; background:var(--cream); border-radius:2px; padding:48px; position:relative;}
+  .modal-close{position:absolute; top:20px; right:20px; width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:none; font-size:20px; cursor:pointer; color:var(--ink); line-height:1;}
+  .modal-close:hover{background:var(--ink); color:var(--cream); border-color:var(--ink);}
+  .modal-head{margin-bottom:32px; padding-right:40px;}
+  .modal-num{font-size:11px; letter-spacing:.14em; color:var(--gold-dim); text-transform:uppercase; display:block; margin-bottom:8px;}
+  .modal-title{font-size:clamp(28px,4vw,40px);}
+  .modal-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .modal-grid figure{aspect-ratio:4/5; overflow:hidden; cursor:pointer; position:relative;}
+  .modal-grid img{transition:transform .6s ease; filter:grayscale(.1) sepia(.1) contrast(1.05) brightness(.92);}
+  .modal-grid figure:hover img{transform:scale(1.05);}
+
+  .viewer{display:none; position:fixed; inset:0; z-index:300; background:rgba(6,6,5,.97); align-items:center; justify-content:center; flex-direction:column;}
+  .viewer.open{display:flex;}
+  .viewer-img{max-width:88vw; max-height:76vh; width:auto; height:auto; object-fit:contain;}
+  .viewer-caption{color:rgba(245,241,234,.75); font-size:13px; margin-top:18px; max-width:600px; text-align:center;}
+  .viewer-close, .viewer-prev, .viewer-next{position:absolute; background:none; border:none; color:#fff; cursor:pointer;}
+  .viewer-close{top:26px; right:30px; font-size:26px;}
+  .viewer-prev, .viewer-next{top:50%; transform:translateY(-50%); font-size:38px; padding:10px 16px; opacity:.7;}
+  .viewer-prev:hover, .viewer-next:hover, .viewer-close:hover{opacity:1;}
+  .viewer-prev{left:12px;} .viewer-next{right:12px;}
+
+  .journal-inner{max-width:760px;}
+  .journal-modal-cover{aspect-ratio:16/9; overflow:hidden; margin-bottom:28px;}
+  .journal-modal-cover img{filter:grayscale(.15) sepia(.1) contrast(1.05) brightness(.92);}
+  .journal-modal-date{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:10px; display:block;}
+  .journal-modal-title{font-size:clamp(26px,3.4vw,36px); margin-bottom:20px;}
+  .journal-modal-content{font-size:15px; line-height:1.85; color:var(--ink-soft); white-space:pre-line;}
+
+  footer{background:var(--ink); color:var(--cream); padding:110px 0 0;}
+  .contact-inner{text-align:center; padding-bottom:90px; border-bottom:1px solid var(--line-dark);}
+  .contact-inner .eyebrow{justify-content:center; display:flex; margin-bottom:20px; color:var(--gold);}
+  .contact-inner h2{font-size:clamp(38px,7vw,84px); margin-bottom:34px;}
+  .contact-links{display:flex; justify-content:center; gap:18px; flex-wrap:wrap;}
+  .contact-links a{font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; padding:14px 26px; border:1px solid var(--line-dark); border-radius:100px; transition:background .25s ease, color .25s ease, border-color .25s ease;}
+  .contact-links a.primary{background:var(--gold); border-color:var(--gold); color:var(--ink);}
+  .contact-links a:not(.primary):hover{border-color:var(--gold); color:var(--gold);}
+  .foot-bottom{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding:30px 0; font-size:11px; letter-spacing:.06em; color:rgba(245,241,234,.5);}
+  .foot-bottom .socials{display:flex; gap:26px; align-items:center;}
+  .foot-bottom .socials a{text-transform:uppercase; letter-spacing:.12em; color:rgba(245,241,234,.6);}
+  .foot-bottom .socials a:hover{color:var(--gold);}
+  .admin-link{opacity:.45; font-size:10px;}
+  .admin-link:hover{opacity:1;}
+
+  #admin-view{display:none; min-height:100vh; background:var(--cream);}
+  .admin-shell{max-width:980px; margin:0 auto; padding:60px 32px 100px;}
+  .admin-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:44px; flex-wrap:wrap; gap:16px;}
+  .admin-top .logo{font-family:'Fraunces'; font-size:20px;}
+  .back-link{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--stone);}
+  .back-link:hover{color:var(--ink);}
+  .admin-login{max-width:360px; margin:100px auto; text-align:center;}
+  .admin-login h2{font-size:30px; margin-bottom:10px;}
+  .admin-login p{font-size:13px; color:var(--stone); margin-bottom:26px; line-height:1.6;}
+  .field{margin-bottom:16px; text-align:left;}
+  .field label{display:block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin-bottom:6px;}
+  .field input, .field textarea, .field select{width:100%; padding:12px 14px; border:1px solid var(--line); background:#fff; font-family:inherit; font-size:14px; color:var(--ink); border-radius:2px;}
+  .field textarea{min-height:90px; resize:vertical;}
+  .field input:focus, .field textarea:focus, .field select:focus{outline:2px solid var(--gold); outline-offset:1px;}
+  .primary-btn{background:var(--ink); color:var(--cream); border:none; padding:13px 24px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; cursor:pointer; border-radius:2px;}
+  .primary-btn:hover{background:var(--gold); color:var(--ink);}
+  .primary-btn:disabled{opacity:.5; cursor:not-allowed;}
+  .ghost-btn{background:none; border:1px solid var(--line); padding:12px 22px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; border-radius:2px; color:var(--ink);}
+  .ghost-btn:hover{border-color:var(--ink);}
+  .admin-error{color:#B23B3B; font-size:12px; margin-top:10px; min-height:16px;}
+  .admin-tabs{display:flex; gap:0; margin-bottom:36px; border-bottom:1px solid var(--line); flex-wrap:wrap;}
+  .admin-tab{padding:12px 4px; margin-right:22px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; background:none; border:none; cursor:pointer; color:var(--stone); border-bottom:2px solid transparent; margin-bottom:-1px;}
+  .admin-tab.active{color:var(--ink); border-bottom-color:var(--gold);}
+  .admin-panel{display:none;}
+  .admin-panel.active{display:block;}
+  .admin-card{background:#fff; border:1px solid var(--line); border-radius:3px; padding:26px; margin-bottom:20px;}
+  .photo-row{display:grid; grid-template-columns:64px 1fr auto; gap:14px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line);}
+  .photo-row:last-child{border-bottom:none;}
+  .photo-row img{width:64px; height:64px; object-fit:cover; border-radius:2px;}
+  .photo-row input{border:1px solid transparent; background:transparent; font-size:13px; padding:6px 8px; width:100%;}
+  .photo-row input:focus{border-color:var(--line); background:#fff; outline:none;}
+  .row-del{background:none; border:none; color:#B23B3B; font-size:12px; cursor:pointer; letter-spacing:.06em; text-transform:uppercase;}
+  .add-photo-form{display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; margin-top:18px;}
+  .journal-admin-row{display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:1px solid var(--line); gap:16px;}
+  .journal-admin-row:last-child{border-bottom:none;}
+  .journal-admin-row .meta{font-size:13px;}
+  .journal-admin-row .meta .d{font-size:11px; color:var(--stone); text-transform:uppercase; letter-spacing:.06em;}
+  .journal-admin-row .actions{display:flex; gap:14px; font-size:12px; text-transform:uppercase; letter-spacing:.06em;}
+  .journal-admin-row .actions button{background:none; border:none; cursor:pointer; color:var(--stone);}
+  .journal-admin-row .actions button:hover{color:var(--ink);}
+  .hint{font-size:12px; color:var(--stone); margin-top:8px; line-height:1.6;}
+  .rule-box{background:#FBF8F2; border:1px solid var(--line); border-radius:2px; padding:12px 14px; font-size:12px; color:var(--stone); margin-top:10px; line-height:1.6;}
+  .rule-box strong{color:var(--ink);}
+  .backup-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;}
+  .section-title-sm{font-size:22px; margin-bottom:6px;}
+  .text-group{margin-bottom:34px;}
+  .text-group h4{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--line);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .field-row-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;}
+  .save-bar{position:sticky; bottom:0; background:var(--cream); padding:16px 0; margin-top:10px; border-top:1px solid var(--line); display:flex; align-items:center; gap:14px;}
+  .save-msg{font-size:12px; color:var(--gold-dim);}
+  .other-image-row{display:grid; grid-template-columns:110px 1fr; gap:20px; padding:22px 0; border-bottom:1px solid var(--line);}
+  .other-image-row:last-child{border-bottom:none;}
+  .other-image-row .preview{width:110px; height:110px; overflow:hidden; border-radius:2px; background:var(--ink);}
+  .other-image-row .preview img{width:100%; height:100%; object-fit:cover;}
+  .other-image-row .oi-fields{display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end;}
+  .other-image-row h4{font-size:14px; font-weight:600; margin-bottom:4px; font-family:'Inter';}
+
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1; transform:none; transition:none;} .work-card img{transition:none;}}
+
+  @media (max-width:980px){
+    .work-grid{grid-template-columns:repeat(2, 1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .about-photo{aspect-ratio:16/9;}
+    .about-copy{padding:56px 40px;}
+    .services-wrap{grid-template-columns:1fr;}
+    .services-copy{padding:90px 40px 0; max-width:none;}
+    .services-copy .wrap-inner{margin-left:0; padding-left:0; max-width:none;}
+    .services-media{aspect-ratio:16/9;}
+    .journal-grid{grid-template-columns:repeat(2,1fr);}
+    .modal-grid{grid-template-columns:repeat(2,1fr);}
+    .add-photo-form{grid-template-columns:1fr;}
+    .field-row, .field-row-3{grid-template-columns:1fr;}
+    .other-image-row{grid-template-columns:1fr;}
+    .other-image-row .oi-fields{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 22px;}
+    header{padding:20px 22px;}
+    nav{display:none;}
+    .nav-toggle{display:flex;}
+    .hero-content{padding:0 22px 48px;}
+    .hero-coords, .scroll-cue{display:none;}
+    .section{padding:80px 0;}
+    .work-grid{grid-template-columns:1fr;}
+    .about-copy{padding:48px 22px;}
+    .services-copy{padding:70px 22px 0;}
+    .service-item{grid-template-columns:36px 1fr; row-gap:10px;}
+    .service-item .btn{grid-column:2/3;}
+    .journal-grid{grid-template-columns:1fr;}
+    .contact-links{flex-direction:column; align-items:center;}
+    .foot-bottom{flex-direction:column; text-align:center; padding:26px 22px;}
+    .modal-inner{padding:28px 20px;}
+    .modal-grid{grid-template-columns:1fr 1fr;}
+    .photo-row{grid-template-columns:44px 1fr auto;}
+  }
+</style>
+</head>
+<body>
+
+<div id="site-view">
+
+<header>
+  <a href="#top" class="logo">HARIS <span>Visual Storyteller</span></a>
+  <nav>
+    <ul>
+      <li><a href="#work" id="nav-work">Work</a></li>
+      <li><a href="#services" id="nav-services">Services</a></li>
+      <li><a href="#about" id="nav-about">About</a></li>
+      <li><a href="#journal" id="nav-journal">Journal</a></li>
+      <li><a href="#contact" id="nav-contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-media"><img id="hero-bg-img" src="" alt="Foto hero"></div>
+  <div class="scroll-cue">Scroll</div>
+  <div class="hero-content">
+    <div class="eyebrow" id="hero-eyebrow"></div>
+    <h1 id="hero-title"></h1>
+    <p id="hero-subtitle"></p>
+    <a href="#work" class="btn" id="hero-cta"></a>
+  </div>
+  <div class="hero-coords" id="hero-coords"></div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow section-tag" id="work-tag"></span>
+        <h2 id="work-title"></h2>
+        <p class="lede" id="work-lede"></p>
+      </div>
+      <a href="#contact" class="btn" id="work-cta"></a>
+    </div>
+  </div>
+  <div class="work-grid reveal" id="work-grid"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-photo reveal"><img id="about-photo-img" src="" alt="Potret Haris"></div>
+    <div class="about-copy reveal">
+      <div class="eyebrow" id="about-tag"></div>
+      <h2 id="about-title"></h2>
+      <p id="about-body"></p>
+      <a href="#contact" class="btn" id="about-cta"></a>
+      <ul class="skills">
+        <li><span id="skill-name-0"></span><span>01</span></li>
+        <li><span id="skill-name-1"></span><span>02</span></li>
+        <li><span id="skill-name-2"></span><span>03</span></li>
+        <li><span id="skill-name-3"></span><span>04</span></li>
+        <li><span id="skill-name-4"></span><span>05</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services" style="padding-bottom:0;">
+  <div class="services-wrap">
+    <div class="services-copy">
+      <div class="wrap-inner reveal">
+        <span class="eyebrow section-tag" id="services-tag"></span>
+        <h2 style="font-size:clamp(32px,4vw,46px);" id="services-title"></h2>
+        <p class="lede" style="max-width:420px;" id="services-lede"></p>
+        <div class="service-list">
+          <div class="service-item">
+            <div class="idx">01</div>
+            <div><h3 id="service-title-0"></h3><p id="service-desc-0"></p></div>
+            <a href="#contact" class="btn" id="service-cta-0"></a>
+          </div>
+          <div class="service-item">
+            <div class="idx">02</div>
+            <div><h3 id="service-title-1"></h3><p id="service-desc-1"></p></div>
+            <a href="#contact" class="btn" id="service-cta-1"></a>
+          </div>
+          <div class="service-item">
+            <div class="idx">03</div>
+            <div><h3 id="service-title-2"></h3><p id="service-desc-2"></p></div>
+            <a href="#contact" class="btn" id="service-cta-2"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="services-media reveal"><img id="services-media-img" src="" alt="Foto layanan"></div>
+  </div>
+</section>
+
+<section class="section" id="journal">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow section-tag" id="journal-tag"></span>
+        <h2 id="journal-title"></h2>
+        <p class="lede" id="journal-lede"></p>
+      </div>
+    </div>
+    <div class="journal-grid reveal" id="journal-grid"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-inner reveal">
+      <div class="eyebrow" id="contact-eyebrow"></div>
+      <h2 id="contact-title"></h2>
+      <div class="contact-links">
+        <a class="primary" id="wa-link-1" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="email-link-1">Email</a>
+        <a id="ig-link-1" target="_blank" rel="noopener">Instagram</a>
+        <a id="li-link-1" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span id="footer-copyright"></span>
+      <div class="socials">
+        <a id="ig-link-2" target="_blank" rel="noopener">Instagram</a>
+        <a id="li-link-2" target="_blank" rel="noopener">LinkedIn</a>
+        <a id="email-link-2">Email</a>
+        <a id="wa-link-2" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#admin" class="admin-link">Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="category-modal">
+  <div class="modal-inner">
+    <button class="modal-close" data-close-modal="category-modal">×</button>
+    <div class="modal-head"><span class="modal-num" id="modal-num"></span><h3 class="modal-title" id="modal-title"></h3></div>
+    <div class="modal-grid" id="modal-grid"></div>
+  </div>
+</div>
+
+<div class="modal" id="journal-modal">
+  <div class="modal-inner journal-inner">
+    <button class="modal-close" data-close-modal="journal-modal">×</button>
+    <div class="journal-modal-cover"><img id="jm-cover" src="" alt=""></div>
+    <span class="journal-modal-date" id="jm-date"></span>
+    <h3 class="journal-modal-title" id="jm-title"></h3>
+    <div class="journal-modal-content" id="jm-content"></div>
+  </div>
+</div>
+
+<div class="viewer" id="image-viewer">
+  <button class="viewer-close" id="viewer-close">×</button>
+  <button class="viewer-prev" id="viewer-prev">‹</button>
+  <img class="viewer-img" id="viewer-img" src="" alt="">
+  <button class="viewer-next" id="viewer-next">›</button>
+  <div class="viewer-caption" id="viewer-caption"></div>
+</div>
+
+</div>
+
+
+<div id="admin-view">
+  <div class="admin-shell">
+    <div class="admin-top">
+      <span class="logo">HARIS <span style="font-family:'Inter'; font-size:9px; letter-spacing:.18em; text-transform:uppercase; opacity:.5;">Admin</span></span>
+      <a href="#top" class="back-link">← Kembali ke Situs</a>
+    </div>
+
+    <div class="admin-login" id="admin-login">
+      <h2>Masuk Admin</h2>
+      <p>Panel ini hanya proteksi ringan di sisi browser (bukan sistem keamanan sungguhan) — cukup untuk menjaga pengunjung biasa tidak masuk tanpa sengaja. Ganti kata sandi di kode sebelum publish.</p>
+      <div class="field"><label for="admin-pass">Kata Sandi</label><input type="password" id="admin-pass" placeholder="••••••••"></div>
+      <button class="primary-btn" id="admin-login-btn" style="width:100%;">Masuk</button>
+      <div class="admin-error" id="admin-error"></div>
+    </div>
+
+    <div id="admin-dashboard" style="display:none;">
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="photos">Foto Kategori</button>
+        <button class="admin-tab" data-tab="other-images">Foto Lainnya</button>
+        <button class="admin-tab" data-tab="journal">Jurnal</button>
+        <button class="admin-tab" data-tab="texts">Teks Website</button>
+        <button class="admin-tab" data-tab="backup">Backup</button>
+        <button class="ghost-btn" id="admin-logout" style="margin-left:auto; align-self:center; height:fit-content;">Keluar</button>
+      </div>
+
+      <!-- PHOTOS -->
+      <div class="admin-panel active" id="panel-photos">
+        <div class="field" style="max-width:340px;"><label for="cat-select">Pilih Kategori</label><select id="cat-select"></select></div>
+        <div class="admin-card">
+          <h3 class="section-title-sm">Foto dalam kategori ini</h3>
+          <p class="hint">Foto pertama otomatis jadi cover kategori di halaman utama. Minimal disarankan 6 foto per kategori.</p>
+          <div class="rule-box">
+            <strong>Aturan upload foto kategori:</strong> rasio potret disarankan 4:5 · resolusi minimal <strong>1000×1200 px</strong> · ukuran file maksimal <strong>5MB</strong>. Foto di bawah standar ini akan ditolak otomatis.
+          </div>
+          <div id="photo-list" style="margin-top:14px;"></div>
+          <div class="add-photo-form">
+            <div class="field" style="margin-bottom:0;"><label>URL Gambar (disarankan)</label><input type="text" id="new-photo-url" placeholder="https://..."></div>
+            <div class="field" style="margin-bottom:0;"><label>Keterangan Foto</label><input type="text" id="new-photo-caption" placeholder="Contoh: Sunset di Balekambang"></div>
+            <button class="primary-btn" id="add-photo-btn">Tambah Foto</button>
+          </div>
+          <p class="hint">Atau upload file dari perangkat (disimpan sebagai data lokal di browser ini):</p>
+          <input type="file" id="new-photo-file" accept="image/*" style="margin-top:8px;">
+          <div class="admin-error" id="photo-upload-error"></div>
+        </div>
+      </div>
+
+      <!-- OTHER IMAGES -->
+      <div class="admin-panel" id="panel-other-images">
+        <div class="admin-card">
+          <h3 class="section-title-sm">Foto Utama di Luar Kategori</h3>
+          <p class="hint">Perbarui foto latar hero, foto About, dan foto di section Services. Masing-masing punya aturan resolusi berbeda.</p>
+
+          <div class="other-image-row">
+            <div class="preview"><img id="other-hero-preview" src="" alt=""></div>
+            <div>
+              <h4>Foto Hero (Beranda)</h4>
+              <div class="rule-box">Rasio lanskap lebar disarankan · minimal <strong>1600×900 px</strong> · maksimal <strong>8MB</strong>.</div>
+              <div class="oi-fields" style="margin-top:10px;">
+                <input type="text" id="other-hero-url" placeholder="URL gambar https://...">
+                <input type="file" id="other-hero-file" accept="image/*">
+                <button class="primary-btn" data-update-image="hero">Perbarui</button>
+              </div>
+              <div class="admin-error" id="other-hero-error"></div>
+            </div>
+          </div>
+
+          <div class="other-image-row">
+            <div class="preview"><img id="other-about-preview" src="" alt=""></div>
+            <div>
+              <h4>Foto About</h4>
+              <div class="rule-box">Rasio potret 4:5 disarankan · minimal <strong>900×1100 px</strong> · maksimal <strong>5MB</strong>.</div>
+              <div class="oi-fields" style="margin-top:10px;">
+                <input type="text" id="other-about-url" placeholder="URL gambar https://...">
+                <input type="file" id="other-about-file" accept="image/*">
+                <button class="primary-btn" data-update-image="about">Perbarui</button>
+              </div>
+              <div class="admin-error" id="other-about-error"></div>
+            </div>
+          </div>
+
+          <div class="other-image-row">
+            <div class="preview"><img id="other-services-preview" src="" alt=""></div>
+            <div>
+              <h4>Foto Services</h4>
+              <div class="rule-box">Rasio potret disarankan · minimal <strong>900×1100 px</strong> · maksimal <strong>5MB</strong>.</div>
+              <div class="oi-fields" style="margin-top:10px;">
+                <input type="text" id="other-services-url" placeholder="URL gambar https://...">
+                <input type="file" id="other-services-file" accept="image/*">
+                <button class="primary-btn" data-update-image="services">Perbarui</button>
+              </div>
+              <div class="admin-error" id="other-services-error"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOURNAL -->
+      <div class="admin-panel" id="panel-journal">
+        <div class="admin-card">
+          <h3 class="section-title-sm">Tulisan Jurnal</h3>
+          <div id="journal-list" style="margin-top:10px;"></div>
+        </div>
+        <div class="admin-card">
+          <h3 class="section-title-sm" id="journal-form-title">Tulis Jurnal Baru</h3>
+          <input type="hidden" id="journal-edit-id">
+          <div class="field"><label>Judul</label><input type="text" id="j-title" placeholder="Judul jurnal"></div>
+          <div class="field"><label>Tanggal</label><input type="text" id="j-date" placeholder="Contoh: 4 Juli 2026"></div>
+          <div class="field"><label>URL Gambar Sampul</label><input type="text" id="j-cover" placeholder="https://..."></div>
+          <div class="field"><label>Atau upload file sampul</label><input type="file" id="j-cover-file" accept="image/*"></div>
+          <div class="rule-box">Rasio lanskap 16:9 disarankan · minimal <strong>1000×560 px</strong> · maksimal <strong>5MB</strong>.</div>
+          <div class="field" style="margin-top:16px;"><label>Ringkasan Singkat</label><input type="text" id="j-excerpt" placeholder="1-2 kalimat ringkasan"></div>
+          <div class="field"><label>Isi Jurnal</label><textarea id="j-content" placeholder="Tulis isi jurnal lengkap di sini..." style="min-height:140px;"></textarea></div>
+          <div class="admin-error" id="journal-upload-error"></div>
+          <div style="display:flex; gap:12px;">
+            <button class="primary-btn" id="journal-save-btn">Simpan Jurnal</button>
+            <button class="ghost-btn" id="journal-cancel-btn" style="display:none;">Batal Edit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEXTS -->
+      <div class="admin-panel" id="panel-texts">
+        <div class="admin-card">
+          <h3 class="section-title-sm">Semua Teks Website</h3>
+          <p class="hint">Ubah judul, sub judul, dan isi paragraf di seluruh halaman. Klik "Simpan Semua Teks" di bagian bawah setelah selesai mengedit.</p>
+
+          <div class="text-group">
+            <h4>Navigasi</h4>
+            <div class="field-row-3">
+              <div class="field"><label>Work</label><input id="t-nav-work"></div>
+              <div class="field"><label>Services</label><input id="t-nav-services"></div>
+              <div class="field"><label>About</label><input id="t-nav-about"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Journal</label><input id="t-nav-journal"></div>
+              <div class="field"><label>Contact</label><input id="t-nav-contact"></div>
+            </div>
+          </div>
+
+          <div class="text-group">
+            <h4>Hero (Beranda)</h4>
+            <div class="field"><label>Eyebrow (teks kecil di atas judul)</label><input id="t-hero-eyebrow"></div>
+            <div class="field-row">
+              <div class="field"><label>Judul Baris 1</label><input id="t-hero-title1"></div>
+              <div class="field"><label>Judul Baris 2</label><input id="t-hero-title2"></div>
+            </div>
+            <div class="field"><label>Sub Teks / Deskripsi</label><textarea id="t-hero-subtitle"></textarea></div>
+            <div class="field-row">
+              <div class="field"><label>Teks Tombol CTA</label><input id="t-hero-cta"></div>
+              <div class="field"><label>Teks Lokasi (pojok kanan)</label><input id="t-hero-coords"></div>
+            </div>
+          </div>
+
+          <div class="text-group">
+            <h4>Selected Work</h4>
+            <div class="field-row">
+              <div class="field"><label>Label Bagian</label><input id="t-work-tag"></div>
+              <div class="field"><label>Judul</label><input id="t-work-title"></div>
+            </div>
+            <div class="field"><label>Sub Teks</label><textarea id="t-work-lede"></textarea></div>
+            <div class="field"><label>Teks Tombol</label><input id="t-work-cta"></div>
+          </div>
+
+          <div class="text-group">
+            <h4>About</h4>
+            <div class="field-row">
+              <div class="field"><label>Label Bagian</label><input id="t-about-tag"></div>
+              <div class="field"><label>Judul</label><input id="t-about-title"></div>
+            </div>
+            <div class="field"><label>Body / Bio Paragraf</label><textarea id="t-about-body" style="min-height:110px;"></textarea></div>
+            <div class="field"><label>Teks Tombol</label><input id="t-about-cta"></div>
+            <div class="field"><label>Daftar Skill (5 item)</label>
+              <div class="field-row-3" style="margin-bottom:10px;">
+                <input id="t-skill-0" placeholder="Skill 1">
+                <input id="t-skill-1" placeholder="Skill 2">
+                <input id="t-skill-2" placeholder="Skill 3">
+              </div>
+              <div class="field-row">
+                <input id="t-skill-3" placeholder="Skill 4">
+                <input id="t-skill-4" placeholder="Skill 5">
+              </div>
+            </div>
+          </div>
+
+          <div class="text-group">
+            <h4>Services</h4>
+            <div class="field-row">
+              <div class="field"><label>Label Bagian</label><input id="t-services-tag"></div>
+              <div class="field"><label>Judul</label><input id="t-services-title"></div>
+            </div>
+            <div class="field"><label>Sub Teks</label><textarea id="t-services-lede"></textarea></div>
+            <div class="field"><label>Teks Tombol (berlaku untuk 3 paket)</label><input id="t-services-ctalabel"></div>
+            <div class="field"><label>Paket 1 — Judul</label><input id="t-service-title-0"></div>
+            <div class="field"><label>Paket 1 — Deskripsi</label><textarea id="t-service-desc-0"></textarea></div>
+            <div class="field"><label>Paket 2 — Judul</label><input id="t-service-title-1"></div>
+            <div class="field"><label>Paket 2 — Deskripsi</label><textarea id="t-service-desc-1"></textarea></div>
+            <div class="field"><label>Paket 3 — Judul</label><input id="t-service-title-2"></div>
+            <div class="field"><label>Paket 3 — Deskripsi</label><textarea id="t-service-desc-2"></textarea></div>
+          </div>
+
+          <div class="text-group">
+            <h4>Journal (label section)</h4>
+            <div class="field-row">
+              <div class="field"><label>Label Bagian</label><input id="t-journal-tag"></div>
+              <div class="field"><label>Judul</label><input id="t-journal-title"></div>
+            </div>
+            <div class="field"><label>Sub Teks</label><textarea id="t-journal-lede"></textarea></div>
+          </div>
+
+          <div class="text-group">
+            <h4>Kontak &amp; Footer</h4>
+            <div class="field"><label>Eyebrow</label><input id="t-contact-eyebrow"></div>
+            <div class="field-row">
+              <div class="field"><label>Judul Baris 1</label><input id="t-contact-title1"></div>
+              <div class="field"><label>Judul Baris 2</label><input id="t-contact-title2"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Nomor WhatsApp (format 62xxxx)</label><input id="t-contact-whatsapp"></div>
+              <div class="field"><label>Email</label><input id="t-contact-email"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Link Instagram</label><input id="t-contact-instagram"></div>
+              <div class="field"><label>Link LinkedIn</label><input id="t-contact-linkedin"></div>
+            </div>
+            <div class="field"><label>Teks Copyright Footer</label><input id="t-footer-copyright"></div>
+          </div>
+
+          <div class="save-bar">
+            <button class="primary-btn" id="save-texts-btn">Simpan Semua Teks</button>
+            <span class="save-msg" id="save-texts-msg"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACKUP -->
+      <div class="admin-panel" id="panel-backup">
+        <div class="admin-card">
+          <h3 class="section-title-sm">Backup &amp; Restore</h3>
+          <p class="hint">Semua data (foto, jurnal, teks) disimpan di browser ini saja (localStorage). Jika ganti perangkat/browser atau cache terhapus, data bisa hilang — unduh backup secara berkala.</p>
+          <div class="backup-actions">
+            <button class="primary-btn" id="export-btn">Unduh Backup (JSON)</button>
+            <button class="ghost-btn" id="import-trigger">Impor Backup</button>
+            <input type="file" id="import-input" accept="application/json" style="display:none;">
+            <button class="ghost-btn" id="reset-btn" style="border-color:#B23B3B; color:#B23B3B;">Reset ke Data Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+
+  const IMAGE_RULES = {
+    category:{minW:1000,minH:1200,maxMB:5},
+    hero:{minW:1600,minH:900,maxMB:8},
+    about:{minW:900,minH:1100,maxMB:5},
+    services:{minW:900,minH:1100,maxMB:5},
+    journal:{minW:1000,minH:560,maxMB:5}
+  };
+
+  const DEFAULT_DATA = {
+    texts:{
+      nav:{work:'Work', services:'Services', about:'About', journal:'Journal', contact:'Contact'},
+      hero:{eyebrow:'Saya membantu brand bercerita', titleLine1:'Brand Visual', titleLine2:'Storyteller', subtitle:'Fotografi, branding, dan konten yang menghubungkan, menginspirasi, dan membangun dampak yang bertahan lama.', cta:'Lihat Karya →', coords:'Malang, Jawa Timur — Indonesia'},
+      work:{tag:'01 — Selected Work', title:'Karya Terpilih', lede:'Cerita dari tempat, orang, dan brand — klik tiap kategori untuk melihat galeri lengkap.', cta:'Diskusikan Proyek →'},
+      about:{tag:'02 — About Me', title:'Tentang Saya', body:'Saya Haris, visual storyteller berbasis di Malang, Indonesia. Saya menggabungkan fotografi, branding, dan strategi digital untuk menciptakan visual yang tidak hanya enak dilihat, tapi juga membawa dampak nyata bagi brand Anda.', cta:'Lebih Lanjut Tentang Saya →', skills:['Photography','Branding','Digital Strategy','AI Visual Production','Content Strategy']},
+      services:{tag:'03 — Services', title:'Layanan', lede:'Solusi visual untuk brand yang ingin dilihat dan diingat.', ctaLabel:'Detail →', items:[
+        {title:'Brand Visual Package', desc:'Dari konsep hingga konten. Identitas visual lengkap melalui foto, AI enhancement, dan strategic storytelling.'},
+        {title:'Campaign Shoot', desc:'Fotografi produk berdampak tinggi untuk peluncuran, lookbook, iklan, dan konten media sosial.'},
+        {title:'Travel & Destination Content', desc:'Konten travel otentik untuk brand tourism, resort, dan hospitality marketing.'}
+      ]},
+      journal:{tag:'04 — Journal', title:'Catatan Perjalanan', lede:'Proses, cerita di balik layar, dan pembaruan seputar proyek visual terbaru.'},
+      contact:{eyebrow:'Mari Berkolaborasi', titleLine1:'Punya cerita brand', titleLine2:'yang perlu dilihat?', whatsapp:'62XXXXXXXXXX', email:'hello@harisvisual.com', instagram:'#', linkedin:'#'},
+      footer:{copyright:'© 2026 Haris Visual Storyteller'}
+    },
+    images:{
+      hero:'https://picsum.photos/seed/harisurf/1800/1400',
+      about:'https://picsum.photos/seed/harisportrait/900/1100',
+      services:'https://picsum.photos/seed/villapool/900/1200'
+    },
+    categories:[
+      {id:'brand-product', num:'01', title:'Brand & Product', desc:'Furnitur outdoor dan fashion linen dalam setting natural — gaya editorial, bukan katalog.', photos:[
+        {src:'https://picsum.photos/seed/brand1/800/1000', caption:'Sunbed rotan sintetis di tepi pantai, siluet sore hari'},
+        {src:'https://picsum.photos/seed/brand2/800/1000', caption:'Detail anyaman rotan — tekstur dan ketahanan material'},
+        {src:'https://picsum.photos/seed/brand3/800/1000', caption:'Kemeja linen gaya editorial di fasad kolonial Kayutangan'},
+        {src:'https://picsum.photos/seed/brand4/800/1000', caption:'Flat lay aksesori outdoor dengan cahaya alami'},
+        {src:'https://picsum.photos/seed/brand5/800/1000', caption:'Kursi Hibala di rooftop villa, golden hour'},
+        {src:'https://picsum.photos/seed/brand6/800/1000', caption:'Produk pada latar interior villa'}
+      ]},
+      {id:'travel-landscape', num:'02', title:'Travel & Landscape', desc:'Sendangbiru, Balekambang, Goa Cina — seascape dan kehidupan pesisir.', photos:[
+        {src:'https://picsum.photos/seed/travel1/800/1000', caption:'Nelayan menyortir hasil tangkapan pagi hari, Sendangbiru'},
+        {src:'https://picsum.photos/seed/travel2/800/1000', caption:'Tekstur bebatuan dan ombak, Goa Cina'},
+        {src:'https://picsum.photos/seed/travel3/800/1000', caption:'Pura di tepi pantai, Balekambang'},
+        {src:'https://picsum.photos/seed/travel4/800/1000', caption:'Lanskap tersembunyi, Lenggoksono'},
+        {src:'https://picsum.photos/seed/travel5/800/1000', caption:'Sunrise di garis pantai selatan Malang'},
+        {src:'https://picsum.photos/seed/travel6/800/1000', caption:'Long exposure ombak menghantam karang'}
+      ]},
+      {id:'sport-action', num:'03', title:'Sport & Action', desc:'Surfing dan adventure documentary di sepanjang pantai selatan Jawa.', photos:[
+        {src:'https://picsum.photos/seed/sport1/800/1000', caption:'Take-off — momen berdiri di atas papan'},
+        {src:'https://picsum.photos/seed/sport2/800/1000', caption:'Siluet peselancar saat matahari terbenam'},
+        {src:'https://picsum.photos/seed/sport3/800/1000', caption:'Low angle, ombak pecah di depan lensa'},
+        {src:'https://picsum.photos/seed/sport4/800/1000', caption:'Walking shot menuju garis pantai'},
+        {src:'https://picsum.photos/seed/sport5/800/1000', caption:'Ekspresi peselancar usai sesi pagi'},
+        {src:'https://picsum.photos/seed/sport6/800/1000', caption:'Aerial view dari tebing, garis ombak pantai selatan'}
+      ]},
+      {id:'street-documentary', num:'04', title:'Street & Documentary', desc:'Pasar Besar Malang, Kampung Jodipan, dan wajah-wajah Kayutangan Heritage.', photos:[
+        {src:'https://picsum.photos/seed/street1/800/1000', caption:'Pedagang di Pasar Besar Malang, pagi hari'},
+        {src:'https://picsum.photos/seed/street2/800/1000', caption:'Anak-anak Kampung Jodipan'},
+        {src:'https://picsum.photos/seed/street3/800/1000', caption:'Detail tangan pengrajin lokal'},
+        {src:'https://picsum.photos/seed/street4/800/1000', caption:'Wajah lansia di sudut pasar tradisional'},
+        {src:'https://picsum.photos/seed/street5/800/1000', caption:'Koridor Kayutangan Heritage'},
+        {src:'https://picsum.photos/seed/street6/800/1000', caption:'Fasad kolonial dengan bayangan sore'}
+      ]}
+    ],
+    journal:[
+      {id:'j1', title:'Trip Report: Dua Hari di Pantai Selatan Malang', date:'28 Juni 2026', cover:'https://picsum.photos/seed/journal1/1000/600', excerpt:'Dari Sendangbiru sampai Lenggoksono — catatan proses di balik seri Travel & Landscape terbaru.', content:'Trip dua hari ini dimulai jam setengah lima pagi dari Malang menuju Sendangbiru untuk menangkap aktivitas nelayan saat matahari terbit. Dilanjutkan ke Goa Cina, Balekambang, dan Lenggoksono sepanjang siang, ditutup dengan sesi golden hour bersama peselancar lokal.\n\nTantangan terbesar ada di pencahayaan — tanpa flash, semua bergantung pada jam dan posisi matahari. Hasilnya justru terasa lebih otentik dan menjadi fondasi untuk seri Travel & Landscape di portfolio ini.'},
+      {id:'j2', title:'Membangun Ulang Portfolio Sebagai Brand Visual Storyteller', date:'15 Juni 2026', cover:'https://picsum.photos/seed/journal2/1000/600', excerpt:'Kenapa saya berhenti menyebut diri "fotografer" saja, dan apa artinya bagi klien.', content:'Selama ini portfolio saya tersebar di banyak tempat — Instagram, folder Drive, WhatsApp. Saatnya menyatukannya dalam satu situs dengan positioning yang jelas: Brand Visual Storyteller, bukan sekadar fotografer.\n\nPerbedaannya sederhana tapi penting — klien tidak hanya membeli foto, tapi cara sebuah brand terlihat dan diingat secara konsisten.'}
+    ]
+  };
+
+  const STORAGE_KEY = 'haris_portfolio_data';
+  const ADMIN_KEY = 'haris_admin_session';
+  const ADMIN_PASSWORD = 'haris2026'; // TODO: ganti sebelum publish
+
+  function loadData(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return structuredClone(DEFAULT_DATA);
+      const parsed = JSON.parse(raw);
+      if(!parsed.categories || !parsed.journal || !parsed.texts || !parsed.images) return structuredClone(DEFAULT_DATA);
+      return parsed;
+    }catch(e){ return structuredClone(DEFAULT_DATA); }
+  }
+  function saveData(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+
+  let data = loadData();
+
+  /* ---------------- IMAGE VALIDATION ---------------- */
+  function readFileAsDataURL(file){
+    return new Promise((resolve)=>{ const r=new FileReader(); r.onload=()=>resolve(r.result); r.onerror=()=>resolve(null); r.readAsDataURL(file); });
+  }
+  function checkImageDimensions(src){
+    return new Promise((resolve)=>{ const img=new Image(); img.onload=()=>resolve({w:img.naturalWidth,h:img.naturalHeight}); img.onerror=()=>resolve(null); img.src=src; });
+  }
+  async function resolveImageSource({file, url, rule}){
+    if(file){
+      if(file.size > rule.maxMB*1024*1024){
+        return {ok:false, message:'Ukuran file terlalu besar (maks ' + rule.maxMB + 'MB). Ukuran file Anda: ' + (file.size/1024/1024).toFixed(1) + 'MB.'};
+      }
+      const dataUrl = await readFileAsDataURL(file);
+      if(!dataUrl) return {ok:false, message:'Gagal membaca file.'};
+      const dim = await checkImageDimensions(dataUrl);
+      if(!dim) return {ok:false, message:'File bukan gambar yang valid.'};
+      if(dim.w < rule.minW || dim.h < rule.minH){
+        return {ok:false, message:'Resolusi terlalu kecil (minimal ' + rule.minW + '×' + rule.minH + 'px). Resolusi file Anda: ' + dim.w + '×' + dim.h + 'px.'};
+      }
+      return {ok:true, src:dataUrl};
+    }else if(url){
+      const dim = await checkImageDimensions(url);
+      if(!dim) return {ok:false, message:'URL gambar tidak bisa dimuat. Pastikan link valid dan dapat diakses publik.'};
+      if(dim.w < rule.minW || dim.h < rule.minH){
+        return {ok:false, message:'Resolusi terlalu kecil (minimal ' + rule.minW + '×' + rule.minH + 'px). Resolusi gambar: ' + dim.w + '×' + dim.h + 'px.'};
+      }
+      return {ok:true, src:url};
+    }
+    return {ok:false, message:'Isi URL gambar atau pilih file untuk diupload.'};
+  }
+
+  /* ---------------- APPLY TEXTS / IMAGES TO PUBLIC SITE ---------------- */
+  function setText(id, val){ const el=document.getElementById(id); if(el) el.textContent = val; }
+  function setHref(id, href){ const el=document.getElementById(id); if(el) el.setAttribute('href', href); }
+
+  function applyTexts(){
+    const t = data.texts;
+    setText('nav-work', t.nav.work); setText('nav-services', t.nav.services); setText('nav-about', t.nav.about);
+    setText('nav-journal', t.nav.journal); setText('nav-contact', t.nav.contact);
+
+    setText('hero-eyebrow', t.hero.eyebrow);
+    document.getElementById('hero-title').innerHTML = t.hero.titleLine1 + '<br>' + t.hero.titleLine2;
+    setText('hero-subtitle', t.hero.subtitle);
+    setText('hero-cta', t.hero.cta);
+    setText('hero-coords', t.hero.coords);
+
+    setText('work-tag', t.work.tag); setText('work-title', t.work.title); setText('work-lede', t.work.lede); setText('work-cta', t.work.cta);
+
+    setText('about-tag', t.about.tag); setText('about-title', t.about.title); setText('about-body', t.about.body); setText('about-cta', t.about.cta);
+    t.about.skills.forEach((s,i)=> setText('skill-name-'+i, s));
+
+    setText('services-tag', t.services.tag); setText('services-title', t.services.title); setText('services-lede', t.services.lede);
+    t.services.items.forEach((it,i)=>{ setText('service-title-'+i, it.title); setText('service-desc-'+i, it.desc); setText('service-cta-'+i, t.services.ctaLabel); });
+
+    setText('journal-tag', t.journal.tag); setText('journal-title', t.journal.title); setText('journal-lede', t.journal.lede);
+
+    setText('contact-eyebrow', t.contact.eyebrow);
+    document.getElementById('contact-title').innerHTML = t.contact.titleLine1 + '<br>' + t.contact.titleLine2;
+    const waHref = 'https://wa.me/' + t.contact.whatsapp.replace(/\D/g,'');
+    setHref('wa-link-1', waHref); setHref('wa-link-2', waHref);
+    setHref('email-link-1', 'mailto:'+t.contact.email); setHref('email-link-2', 'mailto:'+t.contact.email);
+    setHref('ig-link-1', t.contact.instagram); setHref('ig-link-2', t.contact.instagram);
+    setHref('li-link-1', t.contact.linkedin); setHref('li-link-2', t.contact.linkedin);
+    setText('footer-copyright', t.footer.copyright);
+  }
+
+  function applyImages(){
+    document.getElementById('hero-bg-img').src = data.images.hero;
+    document.getElementById('about-photo-img').src = data.images.about;
+    document.getElementById('services-media-img').src = data.images.services;
+  }
+
+  /* ---------------- PUBLIC RENDER ---------------- */
+  const workGridEl = document.getElementById('work-grid');
+  const journalGridEl = document.getElementById('journal-grid');
+
+  function renderWorkGrid(){
+    workGridEl.innerHTML = data.categories.map(cat => `
+      <button class="work-card" data-cat="${cat.id}">
+        <img src="${cat.photos[0] ? cat.photos[0].src : ''}" alt="${cat.title}">
+        <span class="work-info">
+          <span class="num">${cat.num}</span>
+          <h3>${cat.title}</h3>
+          <p>${cat.desc}</p>
+          <span class="count">${cat.photos.length} Foto — Lihat Semua →</span>
+        </span>
+      </button>
+    `).join('');
+    workGridEl.querySelectorAll('.work-card').forEach(btn=>{
+      btn.addEventListener('click', ()=> openCategoryModal(btn.dataset.cat));
+    });
+  }
+
+  function renderJournalGrid(){
+    if(data.journal.length === 0){ journalGridEl.innerHTML = '<p class="journal-empty">Belum ada tulisan jurnal.</p>'; return; }
+    const posts = [...data.journal].slice().reverse().slice(0,6);
+    journalGridEl.innerHTML = posts.map(p => `
+      <button class="journal-card" data-jid="${p.id}">
+        <span class="journal-thumb"><img src="${p.cover}" alt="${p.title}"></span>
+        <span class="journal-date">${p.date}</span>
+        <h3>${p.title}</h3>
+        <p>${p.excerpt}</p>
+      </button>
+    `).join('');
+    journalGridEl.querySelectorAll('.journal-card').forEach(btn=>{
+      btn.addEventListener('click', ()=> openJournalModal(btn.dataset.jid));
+    });
+  }
+
+  function renderPublic(){ applyTexts(); applyImages(); renderWorkGrid(); renderJournalGrid(); }
+
+  /* ---------------- CATEGORY MODAL + VIEWER ---------------- */
+  const categoryModal = document.getElementById('category-modal');
+  const modalNum = document.getElementById('modal-num');
+  const modalTitle = document.getElementById('modal-title');
+  const modalGrid = document.getElementById('modal-grid');
+  let activeCategoryPhotos = [];
+
+  function openCategoryModal(catId){
+    const cat = data.categories.find(c=>c.id===catId);
+    if(!cat) return;
+    activeCategoryPhotos = cat.photos;
+    modalNum.textContent = cat.num + ' — ' + cat.photos.length + ' Foto';
+    modalTitle.textContent = cat.title;
+    modalGrid.innerHTML = cat.photos.map((p,i)=>`<figure data-index="${i}"><img src="${p.src}" alt="${p.caption}"></figure>`).join('');
+    modalGrid.querySelectorAll('figure').forEach(fig=>{ fig.addEventListener('click', ()=> openViewer(parseInt(fig.dataset.index))); });
+    categoryModal.classList.add('open');
+  }
+
+  const viewer = document.getElementById('image-viewer');
+  const viewerImg = document.getElementById('viewer-img');
+  const viewerCaption = document.getElementById('viewer-caption');
+  let viewerIndex = 0;
+
+  function openViewer(index){ viewerIndex = index; updateViewer(); viewer.classList.add('open'); }
+  function updateViewer(){
+    const p = activeCategoryPhotos[viewerIndex];
+    if(!p) return;
+    viewerImg.src = p.src; viewerImg.alt = p.caption; viewerCaption.textContent = p.caption;
+  }
+  document.getElementById('viewer-prev').addEventListener('click', ()=>{ viewerIndex=(viewerIndex-1+activeCategoryPhotos.length)%activeCategoryPhotos.length; updateViewer(); });
+  document.getElementById('viewer-next').addEventListener('click', ()=>{ viewerIndex=(viewerIndex+1)%activeCategoryPhotos.length; updateViewer(); });
+  document.getElementById('viewer-close').addEventListener('click', ()=> viewer.classList.remove('open'));
+
+  const journalModal = document.getElementById('journal-modal');
+  function openJournalModal(id){
+    const post = data.journal.find(p=>p.id===id);
+    if(!post) return;
+    document.getElementById('jm-cover').src = post.cover;
+    document.getElementById('jm-date').textContent = post.date;
+    document.getElementById('jm-title').textContent = post.title;
+    document.getElementById('jm-content').textContent = post.content;
+    journalModal.classList.add('open');
+  }
+
+  document.querySelectorAll('[data-close-modal]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ document.getElementById(btn.dataset.closeModal).classList.remove('open'); });
+  });
+  [categoryModal, journalModal].forEach(m=>{ m.addEventListener('click', (e)=>{ if(e.target === m) m.classList.remove('open'); }); });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){ categoryModal.classList.remove('open'); journalModal.classList.remove('open'); viewer.classList.remove('open'); }
+  });
+
+  const toggle = document.querySelector('.nav-toggle');
+  const navEl = document.querySelector('nav');
+  toggle.addEventListener('click', () => {
+    const open = navEl.style.display === 'block';
+    navEl.style.display = open ? 'none' : 'block';
+    if(!open){
+      navEl.style.position='fixed'; navEl.style.top='0'; navEl.style.left='0'; navEl.style.right='0';
+      navEl.style.background='#100F0D'; navEl.style.padding='90px 32px 32px';
+      navEl.querySelector('ul').style.flexDirection='column'; navEl.querySelector('ul').style.gap='26px';
+    }
+  });
+  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { if(window.innerWidth <= 640){ navEl.style.display='none'; } }));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* =========================================================
+     ADMIN
+  ========================================================= */
+  const siteView = document.getElementById('site-view');
+  const adminView = document.getElementById('admin-view');
+  const adminLogin = document.getElementById('admin-login');
+  const adminDashboard = document.getElementById('admin-dashboard');
+
+  function isAdminLoggedIn(){ return sessionStorage.getItem(ADMIN_KEY) === '1'; }
+
+  function route(){
+    if(location.hash.startsWith('#admin')){
+      siteView.style.display = 'none'; adminView.style.display = 'block'; window.scrollTo(0,0);
+      if(isAdminLoggedIn()){ adminLogin.style.display='none'; adminDashboard.style.display='block'; renderAdmin(); }
+      else{ adminLogin.style.display='block'; adminDashboard.style.display='none'; }
+    }else{
+      siteView.style.display = 'block'; adminView.style.display = 'none'; renderPublic();
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  document.getElementById('admin-login-btn').addEventListener('click', tryLogin);
+  document.getElementById('admin-pass').addEventListener('keydown', (e)=>{ if(e.key==='Enter') tryLogin(); });
+  function tryLogin(){
+    const val = document.getElementById('admin-pass').value;
+    if(val === ADMIN_PASSWORD){
+      sessionStorage.setItem(ADMIN_KEY,'1');
+      document.getElementById('admin-error').textContent=''; document.getElementById('admin-pass').value='';
+      adminLogin.style.display='none'; adminDashboard.style.display='block'; renderAdmin();
+    }else{ document.getElementById('admin-error').textContent='Kata sandi salah.'; }
+  }
+  document.getElementById('admin-logout').addEventListener('click', ()=>{ sessionStorage.removeItem(ADMIN_KEY); location.hash=''; });
+
+  document.querySelectorAll('.admin-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  function renderAdmin(){
+    renderCatSelect(); renderPhotoList(); renderJournalAdminList(); renderOtherImages(); renderTextsForm();
+  }
+
+  /* ---- photos admin ---- */
+  const catSelect = document.getElementById('cat-select');
+  const photoListEl = document.getElementById('photo-list');
+  function renderCatSelect(){ catSelect.innerHTML = data.categories.map(c=>`<option value="${c.id}">${c.title}</option>`).join(''); }
+  catSelect.addEventListener('change', renderPhotoList);
+  function currentCat(){ return data.categories.find(c=>c.id===catSelect.value) || data.categories[0]; }
+
+  function renderPhotoList(){
+    const cat = currentCat();
+    if(!cat){ photoListEl.innerHTML=''; return; }
+    photoListEl.innerHTML = cat.photos.map((p,i)=>`
+      <div class="photo-row" data-idx="${i}">
+        <img src="${p.src}" alt="">
+        <input type="text" value="${p.caption.replace(/"/g,'&quot;')}" data-field="caption" data-idx="${i}">
+        <button class="row-del" data-idx="${i}">Hapus</button>
+      </div>
+    `).join('');
+    photoListEl.querySelectorAll('input[data-field="caption"]').forEach(inp=>{
+      inp.addEventListener('change', ()=>{ cat.photos[parseInt(inp.dataset.idx)].caption = inp.value; saveData(); });
+    });
+    photoListEl.querySelectorAll('.row-del').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(cat.photos.length <= 1){ alert('Kategori minimal harus punya 1 foto.'); return; }
+        cat.photos.splice(parseInt(btn.dataset.idx),1); saveData(); renderPhotoList();
+      });
+    });
+  }
+
+  document.getElementById('add-photo-btn').addEventListener('click', async ()=>{
+    const cat = currentCat();
+    const urlInput = document.getElementById('new-photo-url');
+    const capInput = document.getElementById('new-photo-caption');
+    const fileInput = document.getElementById('new-photo-file');
+    const errEl = document.getElementById('photo-upload-error');
+    errEl.textContent = 'Memeriksa gambar...';
+    const result = await resolveImageSource({file: fileInput.files[0], url: urlInput.value.trim(), rule: IMAGE_RULES.category});
+    if(!result.ok){ errEl.textContent = result.message; return; }
+    errEl.textContent = '';
+    cat.photos.push({src:result.src, caption: capInput.value || 'Tanpa keterangan'});
+    saveData(); renderPhotoList();
+    urlInput.value=''; capInput.value=''; fileInput.value='';
+  });
+
+  /* ---- other images admin ---- */
+  function renderOtherImages(){
+    document.getElementById('other-hero-preview').src = data.images.hero;
+    document.getElementById('other-about-preview').src = data.images.about;
+    document.getElementById('other-services-preview').src = data.images.services;
+  }
+  document.querySelectorAll('[data-update-image]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const key = btn.dataset.updateImage;
+      const urlInput = document.getElementById('other-'+key+'-url');
+      const fileInput = document.getElementById('other-'+key+'-file');
+      const errEl = document.getElementById('other-'+key+'-error');
+      errEl.textContent = 'Memeriksa gambar...';
+      const result = await resolveImageSource({file:fileInput.files[0], url:urlInput.value.trim(), rule:IMAGE_RULES[key]});
+      if(!result.ok){ errEl.textContent = result.message; return; }
+      errEl.textContent = '';
+      data.images[key] = result.src;
+      saveData();
+      document.getElementById('other-'+key+'-preview').src = result.src;
+      urlInput.value=''; fileInput.value='';
+    });
+  });
+
+  /* ---- journal admin ---- */
+  const journalListEl = document.getElementById('journal-list');
+  function renderJournalAdminList(){
+    if(data.journal.length===0){ journalListEl.innerHTML = '<p class="hint">Belum ada jurnal.</p>'; return; }
+    journalListEl.innerHTML = [...data.journal].reverse().map(p=>`
+      <div class="journal-admin-row" data-id="${p.id}">
+        <div class="meta"><div>${p.title}</div><div class="d">${p.date}</div></div>
+        <div class="actions"><button data-edit="${p.id}">Edit</button><button data-del="${p.id}">Hapus</button></div>
+      </div>
+    `).join('');
+    journalListEl.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>loadJournalToForm(b.dataset.edit)));
+    journalListEl.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{
+      if(!confirm('Hapus jurnal ini?')) return;
+      data.journal = data.journal.filter(p=>p.id!==b.dataset.del); saveData(); renderJournalAdminList();
+    }));
+  }
+  function loadJournalToForm(id){
+    const p = data.journal.find(x=>x.id===id);
+    if(!p) return;
+    document.getElementById('journal-edit-id').value = p.id;
+    document.getElementById('j-title').value = p.title;
+    document.getElementById('j-date').value = p.date;
+    document.getElementById('j-cover').value = p.cover;
+    document.getElementById('j-excerpt').value = p.excerpt;
+    document.getElementById('j-content').value = p.content;
+    document.getElementById('journal-form-title').textContent = 'Edit Jurnal';
+    document.getElementById('journal-cancel-btn').style.display='inline-block';
+  }
+  function resetJournalForm(){
+    document.getElementById('journal-edit-id').value='';
+    ['j-title','j-date','j-cover','j-excerpt','j-content'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('j-cover-file').value='';
+    document.getElementById('journal-form-title').textContent='Tulis Jurnal Baru';
+    document.getElementById('journal-cancel-btn').style.display='none';
+    document.getElementById('journal-upload-error').textContent='';
+  }
+  document.getElementById('journal-cancel-btn').addEventListener('click', resetJournalForm);
+
+  document.getElementById('journal-save-btn').addEventListener('click', async ()=>{
+    const id = document.getElementById('journal-edit-id').value;
+    const title = document.getElementById('j-title').value.trim();
+    const date = document.getElementById('j-date').value.trim();
+    const excerpt = document.getElementById('j-excerpt').value.trim();
+    const content = document.getElementById('j-content').value.trim();
+    const coverUrl = document.getElementById('j-cover').value.trim();
+    const coverFile = document.getElementById('j-cover-file').files[0];
+    const errEl = document.getElementById('journal-upload-error');
+    if(!title || !date || !content){ alert('Judul, tanggal, dan isi jurnal wajib diisi.'); return; }
+
+    let cover = null;
+    if(coverFile || coverUrl){
+      errEl.textContent = 'Memeriksa gambar sampul...';
+      const result = await resolveImageSource({file:coverFile, url:coverUrl, rule:IMAGE_RULES.journal});
+      if(!result.ok){ errEl.textContent = result.message; return; }
+      cover = result.src;
+    }
+    errEl.textContent = '';
+
+    if(id){
+      const p = data.journal.find(x=>x.id===id);
+      Object.assign(p, {title,date,excerpt,content});
+      if(cover) p.cover = cover;
+    }else{
+      data.journal.push({id:'j'+Date.now(), title,date, cover: cover || ('https://picsum.photos/seed/j'+Date.now()+'/1000/600'), excerpt,content});
+    }
+    saveData(); resetJournalForm(); renderJournalAdminList();
+  });
+
+  /* ---- texts admin ---- */
+  function renderTextsForm(){
+    const t = data.texts;
+    document.getElementById('t-nav-work').value = t.nav.work;
+    document.getElementById('t-nav-services').value = t.nav.services;
+    document.getElementById('t-nav-about').value = t.nav.about;
+    document.getElementById('t-nav-journal').value = t.nav.journal;
+    document.getElementById('t-nav-contact').value = t.nav.contact;
+
+    document.getElementById('t-hero-eyebrow').value = t.hero.eyebrow;
+    document.getElementById('t-hero-title1').value = t.hero.titleLine1;
+    document.getElementById('t-hero-title2').value = t.hero.titleLine2;
+    document.getElementById('t-hero-subtitle').value = t.hero.subtitle;
+    document.getElementById('t-hero-cta').value = t.hero.cta;
+    document.getElementById('t-hero-coords').value = t.hero.coords;
+
+    document.getElementById('t-work-tag').value = t.work.tag;
+    document.getElementById('t-work-title').value = t.work.title;
+    document.getElementById('t-work-lede').value = t.work.lede;
+    document.getElementById('t-work-cta').value = t.work.cta;
+
+    document.getElementById('t-about-tag').value = t.about.tag;
+    document.getElementById('t-about-title').value = t.about.title;
+    document.getElementById('t-about-body').value = t.about.body;
+    document.getElementById('t-about-cta').value = t.about.cta;
+    t.about.skills.forEach((s,i)=>{ document.getElementById('t-skill-'+i).value = s; });
+
+    document.getElementById('t-services-tag').value = t.services.tag;
+    document.getElementById('t-services-title').value = t.services.title;
+    document.getElementById('t-services-lede').value = t.services.lede;
+    document.getElementById('t-services-ctalabel').value = t.services.ctaLabel;
+    t.services.items.forEach((it,i)=>{ document.getElementById('t-service-title-'+i).value = it.title; document.getElementById('t-service-desc-'+i).value = it.desc; });
+
+    document.getElementById('t-journal-tag').value = t.journal.tag;
+    document.getElementById('t-journal-title').value = t.journal.title;
+    document.getElementById('t-journal-lede').value = t.journal.lede;
+
+    document.getElementById('t-contact-eyebrow').value = t.contact.eyebrow;
+    document.getElementById('t-contact-title1').value = t.contact.titleLine1;
+    document.getElementById('t-contact-title2').value = t.contact.titleLine2;
+    document.getElementById('t-contact-whatsapp').value = t.contact.whatsapp;
+    document.getElementById('t-contact-email').value = t.contact.email;
+    document.getElementById('t-contact-instagram').value = t.contact.instagram;
+    document.getElementById('t-contact-linkedin').value = t.contact.linkedin;
+    document.getElementById('t-footer-copyright').value = t.footer.copyright;
+  }
+
+  document.getElementById('save-texts-btn').addEventListener('click', ()=>{
+    const g = id => document.getElementById(id).value;
+    data.texts = {
+      nav:{work:g('t-nav-work'), services:g('t-nav-services'), about:g('t-nav-about'), journal:g('t-nav-journal'), contact:g('t-nav-contact')},
+      hero:{eyebrow:g('t-hero-eyebrow'), titleLine1:g('t-hero-title1'), titleLine2:g('t-hero-title2'), subtitle:g('t-hero-subtitle'), cta:g('t-hero-cta'), coords:g('t-hero-coords')},
+      work:{tag:g('t-work-tag'), title:g('t-work-title'), lede:g('t-work-lede'), cta:g('t-work-cta')},
+      about:{tag:g('t-about-tag'), title:g('t-about-title'), body:g('t-about-body'), cta:g('t-about-cta'), skills:[0,1,2,3,4].map(i=>g('t-skill-'+i))},
+      services:{tag:g('t-services-tag'), title:g('t-services-title'), lede:g('t-services-lede'), ctaLabel:g('t-services-ctalabel'), items:[0,1,2].map(i=>({title:g('t-service-title-'+i), desc:g('t-service-desc-'+i)}))},
+      journal:{tag:g('t-journal-tag'), title:g('t-journal-title'), lede:g('t-journal-lede')},
+      contact:{eyebrow:g('t-contact-eyebrow'), titleLine1:g('t-contact-title1'), titleLine2:g('t-contact-title2'), whatsapp:g('t-contact-whatsapp'), email:g('t-contact-email'), instagram:g('t-contact-instagram'), linkedin:g('t-contact-linkedin')},
+      footer:{copyright:g('t-footer-copyright')}
+    };
+    saveData();
+    const msg = document.getElementById('save-texts-msg');
+    msg.textContent = 'Tersimpan ✓';
+    setTimeout(()=>{ msg.textContent=''; }, 2500);
+  });
+
+  /* ---- backup ---- */
+  document.getElementById('export-btn').addEventListener('click', ()=>{
+    const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'haris-portfolio-backup.json'; a.click();
+  });
+  document.getElementById('import-trigger').addEventListener('click', ()=> document.getElementById('import-input').click());
+  document.getElementById('import-input').addEventListener('change', (e)=>{
+    const file = e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const parsed = JSON.parse(reader.result);
+        if(!parsed.categories || !parsed.journal || !parsed.texts || !parsed.images) throw new Error('format tidak sesuai');
+        data = parsed; saveData(); renderAdmin();
+        alert('Backup berhasil diimpor.');
+      }catch(err){ alert('Gagal impor: file tidak valid.'); }
+    };
+    reader.readAsText(file);
+  });
+  document.getElementById('reset-btn').addEventListener('click', ()=>{
+    if(!confirm('Reset semua foto, jurnal, dan teks ke data default? Perubahan yang belum dibackup akan hilang.')) return;
+    data = structuredClone(DEFAULT_DATA); saveData(); renderAdmin();
+  });
+
+  route();
+
+})();
+</script>
+
+</body>
+</html>
